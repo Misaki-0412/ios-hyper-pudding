@@ -8,6 +8,9 @@ on:
       - 'upstream/lock.json'
       - 'workbench/board-candidate/**'
       - 'scripts/staging_gate.py'
+      - 'scripts/inspect_kernel.py'
+      - 'workbench/host-tests/test_inspect_kernel.py'
+      - 'workbench/kernel-link-check/**'
   workflow_dispatch:
 permissions:
   contents: read
@@ -54,7 +57,7 @@ jobs:
           printf 'assembled XNU tree: '; git -C assembled-xnu rev-parse assembled^{tree}
           printf 'changed source files: '; git -C assembled-xnu diff --name-only upstream assembled | wc -l
           echo 'Source assembly only. No SDK, compilation, images or device actions.'
-  official-sdk-baseline:
+  public-source-link-check:
     runs-on: macos-latest
     timeout-minutes: 45
     steps:
@@ -119,7 +122,32 @@ jobs:
           done
           gawk --version | head -n 1
           python3 --version
-      - name: Compile original upstream open kernel if official SDK gate passed
+      - name: Prepare upstream's published syntax-only stand-ins in disposable tree
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C primary hash-object kernel/syntax-check.sh)" = 5471d7c8a0a0ce376cc1a4432d15c41c6a72132b
+          primary/kernel/assemble.sh "$XNU_SRC"
+          gen="$XNU_SRC/bsd/dev/board"
+          export gen
+          for h in sm8850_adsp_graph.h sm8850_adsp_graph_rec.h sm8850_adsp_voice.h; do
+            test ! -e "$gen/$h"
+          done
+          # Execute only the exact reviewed stand-in generation block from the
+          # pinned upstream syntax check. No phone data, no device parameter.
+          sed -n '/^for graph in "sm8850_adsp_graph.h spk"/,/^done$/p' primary/kernel/syntax-check.sh > "$RUNNER_TEMP/upstream-syntax-stubs.sh"
+          test "$(wc -l < "$RUNNER_TEMP/upstream-syntax-stubs.sh" | tr -d ' ')" = 8
+          bash -e "$RUNNER_TEMP/upstream-syntax-stubs.sh"
+          for h in sm8850_adsp_graph.h sm8850_adsp_graph_rec.h sm8850_adsp_voice.h; do
+            test -s "$gen/$h"
+          done
+          export KCONFIG_FRAGMENTS="hakios $PWD/project/workbench/kernel-link-check/no-audio.config"
+          python3 primary/tools/kconfig.py header > "$RUNNER_TEMP/link-check-kconfig.h"
+          grep -x '#define CONFIG_AUDIO_DSP 0' "$RUNNER_TEMP/link-check-kconfig.h"
+          echo "KCONFIG_FRAGMENTS=$KCONFIG_FRAGMENTS" >> "$GITHUB_ENV"
+          echo 'BLOCKED: default build requires authentic unpublished ACDB headers.'
+          echo 'This is a nonbootable host link check only, with upstream syntax placeholders.'
+      - name: Compile and link public source only (NOT original default configuration)
         working-directory: primary
         shell: bash
         run: |
@@ -133,4 +161,26 @@ jobs:
           # its pinned Apple open-source dependencies; the link above avoids
           # the third-party SDK download branch in kernel/build.sh.
           kernel/build.sh
-          echo 'Original upstream kernel compile completed; no pudding build or boot test.'
+          grep -x '#define CONFIG_AUDIO_DSP 0' "$XNUDEPS/boards/kconfig.h"
+          echo 'Public-source link-check compile completed; original default remains blocked; no boot or flash.'
+      - name: Verify linked ARM64 Mach-O and record digest
+        shell: bash
+        run: |
+          set -euo pipefail
+          image="$XNU_SRC/BUILD/obj/mach.development.bcm2837"
+          test -s "$image"
+          python3 -B -m unittest discover -s project/workbench/host-tests -p 'test_inspect_kernel.py' -v
+          python3 -B project/scripts/inspect_kernel.py "$image"
+          file "$image"
+          xcrun --sdk iphoneos otool -hv "$image"
+          echo 'No kernel image, SDK, or other binary uploaded.'
+      - name: Report bounded upstream diagnostics on failure
+        if: failure()
+        shell: bash
+        run: |
+          for log in "${XNUDEPS:-/nonexistent}/exporthdrs.log" "${XNUDEPS:-/nonexistent}/build.log"; do
+            if [ -f "$log" ]; then
+              echo "Diagnostic tail: $log"
+              tail -n 120 "$log"
+            fi
+          done

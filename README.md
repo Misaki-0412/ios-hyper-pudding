@@ -26,3 +26,7 @@ workflow, not pudding firmware. No target-specific hardware values are enabled.
 [PHASE-03.md](Documentation/PHASE-03.md) documents independently reviewed public
 UEFI and HakiOS pudding candidates, 33 passing Python tests and the isolated
 source/official-SDK CI. The candidates are not imported; the board remains disabled.
+
+- [XNU baseline build evidence and blockers](Documentation/XNU-BASELINE.md):
+  official SDK qualification, exact default build failure, and a separate
+  public-source-only compile/link check (never eligible for boot or flash).
