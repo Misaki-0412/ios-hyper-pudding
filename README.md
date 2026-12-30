@@ -30,3 +30,7 @@ source/official-SDK CI. The candidates are not imported; the board remains disab
 - [XNU baseline build evidence and blockers](Documentation/XNU-BASELINE.md):
   official SDK qualification, exact default build failure, and a separate
   public-source-only compile/link check (never eligible for boot or flash).
+
+- [Phase 04](Documentation/PHASE-04.md): successful public-source ARM64 XNU
+  compile/link baseline; newer pudding UEFI diagnostic branch inventory.
+  The original default kernel and real pudding firmware remain blocked.

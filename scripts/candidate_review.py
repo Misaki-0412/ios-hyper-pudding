@@ -32,8 +32,9 @@ def firmware_consistency(readme, config, memory_map):
     boot = cfg["boot_image"]
     # Source shape specific: each descriptor must appear on a single named row.
     rows = [line for line in memory_map.splitlines() if re.match(r'\s*\{"', line)]
-    regex = re.compile(r'^\s*\{"([^"]+)",\s*(0x[0-9A-Fa-f]+),\s*(0x[0-9A-Fa-f]+),\s*AddMem,')
+    regex = re.compile(r'^\s*\{"([^"]+)",\s*(0x[0-9A-Fa-f]+),\s*(0x[0-9A-Fa-f]+),\s*(AddMem|AddDev|HobOnlyNoCacheSetting),')
     entries = []
+    classes = {}
     for row in rows:
         m = regex.match(row)
         if not m:
@@ -42,6 +43,7 @@ def firmware_consistency(readme, config, memory_map):
         if not length or start + length > 1 << 64:
             raise ValueError("invalid descriptor range")
         entries.append((start, start + length, name))
+        classes[m[4]] = classes.get(m[4], 0) + 1
     names = {n for _, _, n in entries}
     if len(names) != len(entries) or not {"UEFI_FD", "UEFI_Stack", "Kernel", "DXE_Heap"} <= names:
         raise ValueError("missing or duplicate descriptor")
@@ -53,7 +55,7 @@ def firmware_consistency(readme, config, memory_map):
     stated_header = re.findall(r"boot image v(\d+)", readme)
     if len(stated_fd) != 1 or len(stated_header) != 1:
         raise ValueError("missing or ambiguous README config claims")
-    return {"descriptors": len(entries), "ranges_overlap": overlapping,
+    return {"descriptors": len(entries), "descriptor_classes": classes, "ranges_overlap": overlapping,
             "map_matches_config_fd": fd_match,
             "readme_matches_config_fd": tuple(int(x, 16) for x in stated_fd[0]) == (fd["base"], fd["size"]),
             "readme_matches_header_version": int(stated_header[0]) == boot["header_version"],

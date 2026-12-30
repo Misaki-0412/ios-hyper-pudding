@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "date": "2026-12-30",
+  "status": "reference only; no import, build, or boot approval",
+  "repo": "river499/pudding-uefi",
+  "branch": "mainline/pudding-darwin-read-v2",
+  "commit": "66da56a9b97da2255a95bdc228fedb2577a86cc2",
+  "main": "c1244572e0b1f52c94f6893864a92b66576797a6",
+  "ahead_by": 13,
+  "ci": {
+    "run": 51076529131,
+    "job": 157710295592,
+    "conclusion": "success",
+    "fd_sha256": "a82b0236dab9d3f0d5f6897d0c3a9a68953adae2b6e7fce3080593d168f7aefb",
+    "evidence": "upstream log only; binary not acquired"
+  },
+  "blobs": {
+    "Platforms/Xiaomi/puddingPkg/pudding.dsc": "f4a1574b0ee4c7918da63cff7c19c8af9c267d2a",
+    "Platforms/Xiaomi/puddingPkg/pudding.fdf": "1fcc582a2b4d0ad44e7a7da7107c73e9ba05d3c6",
+    ".github/workflows/mainline.yml": "e9f17e921a783272d015534bc42f8dd8c63b0ba7",
+    "mainline.py": "4a96fcff12991263449db755e774e82e6e9669c3",
+    "README.md": "8c2e23a00364ed52a79903e0e98b06c1ef200408",
+    "Resources/Configs/pudding.toml": "623b8af2d410ebbb1ee9a0e081ba9a2294b988ef",
+    "Platforms/Xiaomi/puddingPkg/Library/MemoryMapLib/MemoryMapLib.c": "a18b966babc7d833db2c4cbd6d3a0bc09a94afd4"
+  },
+  "dependency_licenses": {
+    "Mu-Silicium": "df13dfe48db04be105e3f31219e9e53ff5ba5bcf",
+    "UniXNU": "f63d2a6e4c80c3bf8d44b047458468289927593d",
+    "DarwinBoot": "4a71558d51ed029463a356c0824417185c106455"
+  },
+  "mu_submodule_pins": {
+    "Binaries": "32a983c6a4df6002597db7fe8cb1750e37081b49",
+    "Common/Mu": "f136bcd13379f865cae45ab89a4f511aa979e1e3",
+    "Common/Mu_OEM_Sample": "9b94609629aa407ee35dd94149529e6b75818677",
+    "Mu_Basecore": "b07d7a94e47db621c33f33cbc2ba86119b1c55e1",
+    "Silicium-ACPI": "6b8be4e7d269c0ad3e38d8f04bc997f3633bb806",
+    "Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl": "67b5686b4419b4cb8caa502711c41815f5279751"
+  },
+  "analysis": {
+    "platform": "pudding",
+    "architecture": "AARCH64",
+    "dsc_includes": [
+      "KaanapaliPkg/KaanapaliPkg.dsc.inc"
+    ],
+    "explicit_darwin_components": [
+      "DarwinBootPkg/Driver/DarwinBoot.inf",
+      "UniXNUPkg/Application/UniXNU/UniXNU.inf",
+      "UniXNUPkg/Driver/UniXNUDxe/UniXNUDxe.inf",
+      "UniXNUPkg/Driver/UniXNURamDiskDxe/UniXNURamDiskDxe.inf"
+    ],
+    "present_directly_in_fdf": [],
+    "explicit_dsc_darwin_not_directly_in_fdf": [
+      "DarwinBootPkg/Driver/DarwinBoot.inf",
+      "UniXNUPkg/Application/UniXNU/UniXNU.inf",
+      "UniXNUPkg/Driver/UniXNUDxe/UniXNUDxe.inf",
+      "UniXNUPkg/Driver/UniXNURamDiskDxe/UniXNURamDiskDxe.inf"
+    ],
+    "active_raw_dtb_in_fdf": false,
+    "pins": {
+      "Mu-Silicium": "08e225dcf92bf954fae48ac6eda3d2d572191d12",
+      "UniXNU": "7b1237932be1c66c85b39ddb702e1473deb1cc3b",
+      "DarwinBoot": "59fcf5d493a579d1a8a81b758a06686ff23f3910"
+    },
+    "overlay_declares_read_only_stop": true,
+    "memory_consistency": {
+      "descriptors": 54,
+      "descriptor_classes": {
+        "AddMem": 51,
+        "HobOnlyNoCacheSetting": 1,
+        "AddDev": 2
+      },
+      "ranges_overlap": false,
+      "map_matches_config_fd": true,
+      "readme_matches_config_fd": false,
+      "readme_matches_header_version": false,
+      "hardware_verified": false,
+      "build_eligible": false
+    },
+    "full_dependency_tree_reviewed": false,
+    "runtime_protocols_verified": false,
+    "hardware_verified": false,
+    "build_eligible": false
+  }
+}

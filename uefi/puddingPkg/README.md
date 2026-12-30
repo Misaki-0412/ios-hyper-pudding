@@ -9,3 +9,7 @@ The candidate has source descriptions and an older successful CI build, but its
 current README/config disagree, dependency and license completeness remain
 unverified, and its stock DTB/shared binaries are not imported. See
 [PHASE-03.md](../../Documentation/PHASE-03.md).
+
+Phase 04 additionally reviewed the diagnostic branch mainline/pudding-darwin-read-v2
+and recorded its historical build and dependency pins. Its read-only diagnostic
+does not enter XNU. See [PHASE-04.md](../../Documentation/PHASE-04.md).

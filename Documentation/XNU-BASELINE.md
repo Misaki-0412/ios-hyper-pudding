@@ -70,3 +70,24 @@ and default fragment. Using `header --out PATH` produces a testable
 header: 63 of 64 symbols on and `#define CONFIG_AUDIO_DSP 0`.
 The workflow now uses the correct output argument and explicit diagnostic
 messages. The exact default kernel remains blocked on the private inputs.
+
+## Fourth attempt: public-source link qualification PASSED
+
+[Run 52707648746](https://github.com/Misaki-0412/ios-hyper-pudding/actions/runs/52707648746),
+[job 163121905162](https://github.com/Misaki-0412/ios-hyper-pudding/actions/runs/52707648746/job/163121905162),
+at project commit 08ca81b0ab96c62837d6ea5e6bb987d0a12561f7, succeeded
+on 2026-12-30. Official Xcode 26.5, all tools, the pinned source-only
+stand-ins, and the explicit audio-disabled Kconfig (63/64 symbols on)
+were verified. The build exported kernel headers, built both static
+libraries, logged 1038 CC/CXX/AS object compilation lines and completed
+the final Apple-toolchain link.
+
+- File: `BUILD/obj/mach.development.bcm2837`
+- Size: 19,377,704 bytes
+- SHA-256: `cf1bb31ec2f9d18691397f8279757a4d951427060ddd706b7d37986cb9f76004`
+- Native otool: MH_MAGIC_64, ARM64/ALL, EXECUTE, 25 load commands.
+- Independent verifier: nonempty executable __TEXT_EXEC segment,
+  load-command and file-range checks passed.
+- No binary or SDK was uploaded. This is a host-only link baseline;
+  the exact default remains blocked on the three authentic ACDB headers.
+  Not a pudding kernel, not a boot test, and not an eligible image.
