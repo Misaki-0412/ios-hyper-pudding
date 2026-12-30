@@ -109,7 +109,14 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          command -v gawk || brew install gawk
+          missing=()
+          command -v gawk >/dev/null || missing+=(gawk)
+          command -v autoreconf >/dev/null || missing+=(autoconf)
+          command -v automake >/dev/null || missing+=(automake)
+          if [ "${#missing[@]}" -gt 0 ]; then brew install "${missing[@]}"; fi
+          for tool in git curl tar xz make cc clang flex bison m4 perl xcrun autoreconf automake gawk; do
+            command -v "$tool" || { echo "Missing upstream stage1 prerequisite: $tool"; exit 2; }
+          done
           gawk --version | head -n 1
           python3 --version
       - name: Compile original upstream open kernel if official SDK gate passed

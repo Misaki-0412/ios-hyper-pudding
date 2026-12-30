@@ -71,3 +71,26 @@ private firmware or boot image are uploaded. Results pending at submission.
 
 No phone operation, firmware publication, board check bypass, true pudding
 kernel compile or hardware boot is claimed.
+
+## Verified CI evidence after submission
+
+- [Kernel source qualification](https://github.com/Misaki-0412/ios-hyper-pudding/actions/runs/52683146677),
+  job [source-assembly](https://github.com/Misaki-0412/ios-hyper-pudding/actions/runs/52683146677/job/163041872468)
+  succeeded at project commit 47b39e700a34552192415d6b0b32160da2792b3b.
+  The original upstream and isolated identity-only pudding schema checks passed.
+  Assembly resolved official XNU ac9718fb1af618d5ce8678d0dc6e8a58f252216f,
+  produced tree 349d9ca11f2b8194048bd78744ab002dcad216df, and reported
+  422 added or changed source files. No SDK or kernel compilation was used
+  in this job.
+- [ARM64 loader baseline](https://github.com/Misaki-0412/ios-hyper-pudding/actions/runs/52683146642)
+  succeeded again for the same project commit, including the PE inspection.
+  This remains the original placeholder-identity loader, not pudding UEFI.
+- [Official SDK baseline](https://github.com/Misaki-0412/ios-hyper-pudding/actions/runs/52683146677/job/163041872123)
+  found official Xcode 26.5 (17F42), macOS 26.5 DriverKit headers and
+  iPhoneOS 26.5 SDK. Upstream source assembly and generation for its three
+  unchanged boards succeeded, but stage1 stopped before compilation:
+  `stage1: not installed: autoreconf automake`. The workflow now provisions
+  the missing autoconf and automake through Homebrew and checks the exact
+  prerequisite list declared in the pinned upstream stage1.sh. A repeat
+  compile is required; SDK gate success is not kernel build success.
+- Full host qualification was still running at this evidence snapshot.
