@@ -137,12 +137,14 @@ jobs:
           # pinned upstream syntax check. No phone data, no device parameter.
           sed -n '/^for graph in "sm8850_adsp_graph.h spk"/,/^done$/p' primary/kernel/syntax-check.sh > "$RUNNER_TEMP/upstream-syntax-stubs.sh"
           test "$(wc -l < "$RUNNER_TEMP/upstream-syntax-stubs.sh" | tr -d ' ')" = 8
+          echo "Verified pinned syntax-only generator block"
           bash -e "$RUNNER_TEMP/upstream-syntax-stubs.sh"
           for h in sm8850_adsp_graph.h sm8850_adsp_graph_rec.h sm8850_adsp_voice.h; do
             test -s "$gen/$h"
           done
+          echo "All three stand-in headers generated in disposable tree"
           export KCONFIG_FRAGMENTS="hakios $PWD/project/workbench/kernel-link-check/no-audio.config"
-          python3 primary/tools/kconfig.py header > "$RUNNER_TEMP/link-check-kconfig.h"
+          python3 primary/tools/kconfig.py header --out "$RUNNER_TEMP/link-check-kconfig.h"
           grep -x '#define CONFIG_AUDIO_DSP 0' "$RUNNER_TEMP/link-check-kconfig.h"
           echo "KCONFIG_FRAGMENTS=$KCONFIG_FRAGMENTS" >> "$GITHUB_ENV"
           echo 'BLOCKED: default build requires authentic unpublished ACDB headers.'

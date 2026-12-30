@@ -56,3 +56,17 @@ configuration, only on the disposable runner. Any resulting linked image
 is non-deliverable, not the exact default kernel and not bootable or
 flashable under this project policy. The original default build remains
 blocked on private inputs; there is no hardware adaptation claim.
+
+
+## Third attempt: host-only preflight bug and correction
+
+[Run 52684502771](https://github.com/Misaki-0412/ios-hyper-pudding/actions/runs/52684502771)
+failed in the stand-in preparation step, before kernel compilation. The
+pinned Kconfig CLI writes its header to a file and prints a status line
+to stdout; the former workflow incorrectly redirected stdout. Locally
+reproduced the exact pinned syntax generator (eight-line block; all three
+headers created) and Kconfig CLI with the seven upstream Kconfig files
+and default fragment. Using `header --out PATH` produces a testable
+header: 63 of 64 symbols on and `#define CONFIG_AUDIO_DSP 0`.
+The workflow now uses the correct output argument and explicit diagnostic
+messages. The exact default kernel remains blocked on the private inputs.
