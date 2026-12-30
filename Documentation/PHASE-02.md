@@ -58,3 +58,8 @@ qualification workflow now runs board comparison before upstream host checks.
 
 All device and build-eligibility gates remain closed pending source/license/
 firmware review and actual target-specific evidence.
+
+## Completed first CI result
+Subsequent GitHub Actions job and log inspection confirmed run 52679491470 completed successfully, including the primary upstream make check step. The log also reports one skipped test; success is not proof that every optional test ran. No kernel, firmware or hardware compilation/boot is inferred from this result.
+
+New runs at commit 48a77ff50b6d10ad06705968dd0766ac9f1bf563: [host qualification](https://github.com/Misaki-0412/ios-hyper-pudding/actions/runs/52680647624) and [upstream ARM64 loader baseline](https://github.com/Misaki-0412/ios-hyper-pudding/actions/runs/52680647583). Both were in progress when inspected.
