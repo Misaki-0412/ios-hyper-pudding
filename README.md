@@ -12,3 +12,6 @@ Independent research and development tree for a native iPhone-edition iOS 27 por
 See [version tracking](upstream/UPSTREAMS.md), [license review](LICENSES/README.md), [audit](Documentation/AUDIT.md), [hardware](Documentation/HARDWARE.md), [porting](Documentation/PORTING.md), [building](Documentation/BUILDING.md) and [security](Documentation/SECURITY.md).
 
 Preserve existing popsicle support. Separate shared SoC capabilities from board-specific implementation. Unknown parameters must remain unknown until supported by evidence; renaming a board or bypassing model checks is not adaptation. No private firmware or unauthorized source may enter this repository.
+
+## Host qualification (Phase 01)
+`make check` exercises the independent host audit and manifest tests; 11 tests passed on the initial host. The board remains disabled. See [Phase 01 evidence](Documentation/PHASE-01.md) and [machine-readable upstream pins](upstream/lock.json). This is not upstream compilation.

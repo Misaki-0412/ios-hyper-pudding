@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "device": "pudding",
+  "soc": "SM8850",
+  "target": "iPhone iOS 27",
+  "build_enabled": false,
+  "flash_enabled": false,
+  "hardware_verified": false,
+  "gates": {
+    "source_checkout": false,
+    "license_review": false,
+    "soc_dependency": false,
+    "uefi_source": false,
+    "board_bindings": false,
+    "host_build": false,
+    "device_testing": false
+  },
+  "reference_os": "iPadOS 17.7.11 (21H461), upstream reported; not target evidence",
+  "hardware": {
+    "display": null,
+    "gpu": null,
+    "touch": null,
+    "storage": null,
+    "wifi": null,
+    "power": null
+  },
+  "preserve_boards": [
+    "popsicle",
+    "pandora"
+  ]
+}

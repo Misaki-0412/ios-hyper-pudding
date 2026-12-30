@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "inspected_date": "2026-12-30",
+  "repositories": {
+    "primary": {
+      "url": "https://github.com/melvincarroz/ios-hyper",
+      "commit": "49d6b601854a8d7ea9f2c73779aef688faeb70a6",
+      "tree": "b003cbed32dc6adcb840a3a2649e5d9f466d080c",
+      "github_signature_status": "unsigned",
+      "inventory": {
+        "recursive_complete": true,
+        "blob_count": 1897,
+        "gitlink_count": 0
+      },
+      "reviewed_blobs": {
+        "Makefile": "5c0e6e02cac9b162ef9006095bdc8e3a5c7a5611",
+        "Documentation/building.md": "c85cd77f8e19fe1f9169ae813aee868645b16fee",
+        "external/README.md": "7d68c17e41e9ebc69c7ae7996be5369dfa54755d",
+        "arch/arm64/boot/build.sh": "6714040b35a788e26d5636f852344c03b8716765",
+        "kernel/build.sh": "b441a775919cc3ad9b196eb6bad4662ebcd658ee",
+        "tools/device.py": "f69e5c1ab47031fa253432dc12a49afda90c855f",
+        "NOTICE.md": "8fc377a47bfa2c86c0163ffdf700f3ae11627ed3",
+        "arch/arm64/boot/dts/popsicle/board.dts": "88dbac0a94346f2865f3ee9acdbed967ce87eabf",
+        "arch/arm64/boot/dts/pandora/board.dts": "50a4b3d41483a2adac35427b55f30d90c92db2e4",
+        "arch/arm64/boot/dts/popsicle/soc.dtsi": "d343a44774c428830e9bf375fd8ad0803d197ac0",
+        "arch/arm64/boot/dts/pandora/soc.dtsi": "d343a44774c428830e9bf375fd8ad0803d197ac0"
+      }
+    },
+    "reference": {
+      "url": "https://github.com/daisukiKaffuChino/UniXNU-pudding",
+      "commit": "6571dfc1220614027e09e4a82239955628343cc5",
+      "tree": "be4bb238ffed7c4ce71a4b75801ee64b5e46a61d",
+      "github_signature_status": "unsigned",
+      "inventory": {
+        "recursive_complete": true,
+        "blob_count": 238,
+        "gitlink_count": 0
+      },
+      "reviewed_blobs": {
+        "board.toml": "fd6676e7122a6684f5a0a469ab0782f7a546217b",
+        "feeds.toml": "947cd94bb7f58c4a72bb304d08c3f70a42e5c02f",
+        "porting.toml": "11f75c34620cf6b884dbb58fc8cea37d55d87ecf",
+        "unixnu.lock": "9a0d3190a3e195eff523f7b898d6466e5ac0185a",
+        "dts/pudding.dts": "2b58a57455cc029652c1e05ea4022bda5afbb640",
+        "docs/BRINGUP_STATUS.md": "513648a45a0f38c3ad63b537b9b301a038d283c2",
+        "LICENSE": "08f000ecaba1090720e87fe2f1a7547630329f70",
+        "README.md": "c1f8f4ddde68c290f7a187cd8d6065eea626f63a"
+      }
+    }
+  }
+}

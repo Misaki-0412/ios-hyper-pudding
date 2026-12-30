@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.cache/
+out/
+*.img
+*.ipsw
+*.dfu
+*.fd
+*.dtb
+*.pem
+*.key
+.env
