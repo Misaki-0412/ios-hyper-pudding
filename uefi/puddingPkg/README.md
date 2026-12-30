@@ -13,3 +13,7 @@ unverified, and its stock DTB/shared binaries are not imported. See
 Phase 04 additionally reviewed the diagnostic branch mainline/pudding-darwin-read-v2
 and recorded its historical build and dependency pins. Its read-only diagnostic
 does not enter XNU. See [PHASE-04.md](../../Documentation/PHASE-04.md).
+
+Phase 05 found a source-derived GOP selector collision with pandora.
+No active pudding loader selector is permitted until independent device
+identity and firmware handoff are verified. See [PHASE-05.md](../../Documentation/PHASE-05.md).

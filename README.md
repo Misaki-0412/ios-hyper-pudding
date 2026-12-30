@@ -34,3 +34,7 @@ source/official-SDK CI. The candidates are not imported; the board remains disab
 - [Phase 04](Documentation/PHASE-04.md): successful public-source ARM64 XNU
   compile/link baseline; newer pudding UEFI diagnostic branch inventory.
   The original default kernel and real pudding firmware remain blocked.
+
+- [Phase 05](Documentation/PHASE-05.md): UEFI/loader interface audit and
+  host-only selector collision validation. A pudding/pandora source-derived
+  selector collision blocks active device integration.

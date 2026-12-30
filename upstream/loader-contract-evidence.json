@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "date": "2026-12-30",
+  "status": "source-only; activation blocked",
+  "pins": {
+    "primary": "49d6b601854a8d7ea9f2c73779aef688faeb70a6",
+    "candidate": "66da56a9b97da2255a95bdc228fedb2577a86cc2",
+    "mu": "08e225dcf92bf954fae48ac6eda3d2d572191d12"
+  },
+  "reviewed_blobs": {
+    "candidate:Platforms/Xiaomi/puddingPkg/pudding.dsc": "f4a1574b0ee4c7918da63cff7c19c8af9c267d2a",
+    "candidate:Platforms/Xiaomi/puddingPkg/Library/MemoryMapLib/MemoryMapLib.c": "a18b966babc7d833db2c4cbd6d3a0bc09a94afd4",
+    "Silicon/Silicium/SiliciumPkg/Drivers/SimpleFbDxe/SimpleFb.c": "7264cf3e6bb0bca65f75b5c16d25f8b74ecd5c88",
+    "candidate:mainline.py": "4a96fcff12991263449db755e774e82e6e9669c3",
+    "arch/arm64/boot/loader.c": "b0cc98d7d5e3036c6d12b2c38eb52a292edce985",
+    "arch/arm64/boot/dts/popsicle/board.dts": "88dbac0a94346f2865f3ee9acdbed967ce87eabf",
+    "arch/arm64/boot/dts/pandora/board.dts": "50a4b3d41483a2adac35427b55f30d90c92db2e4"
+  },
+  "additional_primary_reference_blobs": {
+    "arch/arm64/boot/README.md": "6eb11b7cafd5a1ec17c706e90e187ab51e1f3c62",
+    "arch/arm64/boot/src/platform.h": "a3804dbf93e5270cea88144206e71ba8430afcce",
+    "arch/arm64/boot/src/payload.c": "17891ddf1c9f6a79e6ef6be3b8d2a1e3f514f375",
+    "arch/arm64/boot/src/window.c": "93c026c58763bf752bf9cc66d70f79556bd5dd9f",
+    "arch/arm64/boot/src/run.c": "b458c10b2462706dba5c20d25c93c8fa26ff1732",
+    "arch/arm64/boot/src/usb.c": "7c80aa8cb29713bef75d9a8f03e513936cb56112",
+    "arch/arm64/boot/src/charger_start.c": "9c1b5c558a73e78067abfd983555cbd7b2d4e6dd",
+    "arch/arm64/boot/src/ufs_survey.c": "d8739730c050a32f7a7d9c2f90b86a5b4d8855b9",
+    "arch/arm64/boot/src/othercore_start.c": "02c8db6fc8114d2b1cc5977eb0ae65a0dd7f08f4",
+    "arch/arm64/boot/src/logstore.c": "255a3e3e0d70f5a8850d2bd9e9f59f76184d95a5"
+  },
+  "result": {
+    "candidate_source_only": true,
+    "packed_display_fits_declared_region": true,
+    "existing_selector_conflicts": [],
+    "with_candidate_selector_conflicts": [
+      [
+        "pandora",
+        "pudding"
+      ]
+    ],
+    "existing_table_diagnostic": {
+      "status": "unique-selector-only",
+      "selected": "pandora"
+    },
+    "hypothetical_table_diagnostic": {
+      "status": "ambiguous",
+      "selected": null
+    },
+    "runtime_gop_verified": false,
+    "independent_board_identity_verified": false,
+    "activation_eligible": false
+  },
+  "gate": {
+    "primary_loader_unchanged": true,
+    "staged_board_inactive": true,
+    "actual_firmware_handoff_verified": false,
+    "flash_eligible": false
+  }
+}
