@@ -1,0 +1,7 @@
+/dts-v1/;
+
+// No platform or address information is asserted or inherited here.
+/ {
+    name = "sm8850";
+    description = "SM8850 identity only; no verified platform bindings";
+};

@@ -21,3 +21,8 @@ See [PHASE-02.md](Documentation/PHASE-02.md). The independent feature comparison
 and scanout geometry helpers are host-only; 22 Python tests and C synthetic
 checks passed locally. The original upstream loader baseline is a separate CI
 workflow, not pudding firmware. No target-specific hardware values are enabled.
+
+## Phase 03: staged pudding schema and XNU qualification
+[PHASE-03.md](Documentation/PHASE-03.md) documents independently reviewed public
+UEFI and HakiOS pudding candidates, 33 passing Python tests and the isolated
+source/official-SDK CI. The candidates are not imported; the board remains disabled.

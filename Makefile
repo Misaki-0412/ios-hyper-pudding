@@ -2,6 +2,7 @@
 check: scanout-check
 	python3 -B -m unittest discover -s workbench/host-tests -p 'test_*.py' -v
 	python3 -B scripts/host_audit.py
+	python3 -B scripts/staging_gate.py
 audit:
 	python3 -B scripts/host_audit.py
 build-gate:

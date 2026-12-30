@@ -9,6 +9,7 @@ on:
       - 'upstream/**'
       - 'arch/arm64/boot/dts/pudding/**'
       - 'workbench/host-tests/**'
+      - 'workbench/board-candidate/**'
       - 'Makefile'
   workflow_dispatch:
 permissions:

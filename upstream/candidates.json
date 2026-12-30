@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "date": "2026-12-30",
+  "status": "reference-only; not approved for import or build",
+  "repos": {
+    "river499/pudding-uefi": {
+      "url": "https://github.com/river499/pudding-uefi",
+      "commit": "c1244572e0b1f52c94f6893864a92b66576797a6",
+      "reviewed_blobs": {
+        "README.md": "8c2e23a00364ed52a79903e0e98b06c1ef200408",
+        "Resources/Configs/pudding.toml": "623b8af2d410ebbb1ee9a0e081ba9a2294b988ef",
+        "Platforms/Xiaomi/puddingPkg/Library/MemoryMapLib/MemoryMapLib.c": "3dea4a9646e1fa99ca941f6ef6b4c69cf4ec6964",
+        "Platforms/Xiaomi/puddingPkg/pudding.dsc": "7b1e19c1bc6134dd7394d1c86604e732f6be261b",
+        "Platforms/Xiaomi/puddingPkg/pudding.fdf": "1fcc582a2b4d0ad44e7a7da7107c73e9ba05d3c6",
+        ".github/workflows/build.yml": "813c99ac55ecc757b3753df6d7cc3555b87d7914",
+        "validate_memory_map.py": "c3a815c7beabafb55373f19c23c40e5cc9c25570"
+      },
+      "ci": {
+        "verified_success_run": 51076529131,
+        "run_commit": "66da56a9b97da2255a95bdc228fedb2577a86cc2",
+        "head_build_verified": false
+      }
+    },
+    "SiLeDeAnSha/hakios-xnu-kernel-pudding": {
+      "url": "https://github.com/SiLeDeAnSha/hakios-xnu-kernel-pudding",
+      "commit": "09a61980b6ec776da799759eb5c1642d698ab505",
+      "reviewed_blobs": {
+        "arch/arm64/boot/dts/pudding/README.md": "1f938b725c4e541ec0c22b71430917924efbf631",
+        "arch/arm64/boot/dts/pudding/board.dts": "9d03c33c0c078cff5307809fa35d533a4f6ca293",
+        "arch/arm64/boot/dts/pudding/soc.dtsi": "952a68367c1f8b43d6323a7b4290fbd20bd86003",
+        "NOTICE.md": "31b84f738a23fd6f8e6f0fc1f9d2daa363a112ae",
+        "kernel/UPSTREAM": "2676bbeab20ea21f87682400fe2d342c7daf2399"
+      },
+      "ci": {
+        "failed_run": 49885288894,
+        "head_build_verified": false
+      }
+    }
+  },
+  "analysis": {
+    "verified_source_blob_count": 5,
+    "feature_delta": {
+      "declared_count": 14,
+      "unknown_to_primary": [
+        "haptic-qcom-hv",
+        "mic-wcd939x",
+        "pcie-wifi-wcn786x",
+        "speaker-cs35l43",
+        "touch-synaptics-tcm"
+      ],
+      "recognized_by_name_only": [
+        "adsp",
+        "bluetooth-wcn-uart",
+        "buttons-pmic",
+        "camera-sm8850",
+        "cpufreq-scmi",
+        "ddr-rpmh",
+        "display-scan",
+        "gpu-gen8",
+        "modem-sm8850"
+      ],
+      "enabled_features": []
+    },
+    "firmware_consistency": {
+      "descriptors": 52,
+      "ranges_overlap": false,
+      "map_matches_config_fd": true,
+      "readme_matches_config_fd": false,
+      "readme_matches_header_version": false,
+      "hardware_verified": false,
+      "build_eligible": false
+    }
+  }
+}

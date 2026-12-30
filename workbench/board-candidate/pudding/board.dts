@@ -1,0 +1,12 @@
+/dts-v1/;
+
+// Schema-only staging package. Never add to HAKIOS_DEVICES for a build.
+/ {
+    name = "pudding";
+    description = "Xiaomi 17 standard (schema-only staging)";
+    soc = "sm8850";
+    features = <>;
+    backlight {
+        type = "none";
+    };
+};

@@ -29,7 +29,17 @@
         "arch/arm64/boot/dts/_template/board.dts": "3f827d9852084f3b0330e076dba28f2cc072dec3",
         "arch/arm64/boot/dts/_template/soc.dtsi": "2af20f5d80b501085d2cb03d9af4c2886a6b4a23",
         "Documentation/porting.md": "0a3465f0161ead4f0d2a566308b6e7fc7b8d217b",
-        "build.config.loader": "51a9da56d504e8aaa39afa29695faed736073eb2"
+        "build.config.loader": "51a9da56d504e8aaa39afa29695faed736073eb2",
+        "kernel/UPSTREAM": "2676bbeab20ea21f87682400fe2d342c7daf2399",
+        "kernel/assemble.sh": "b1bb0a4ff13bd68ef075471592d2e98bdc08f0a1",
+        "kernel/lib.sh": "03408a01ebbb27916063c5f9817b19c9d005aca1",
+        "kernel/env.sh": "01b36e1b38d436e754661c1417ca33878f1f8488",
+        "kernel/deps/stage1.sh": "4e8086d73f5d2136819bc9a4683cb73f1a98a42f",
+        "build.config.common": "a14f20b38e4c12fba3b811f2f0f7634aa66e7f47",
+        "build.config.arm64": "5394bfc0c8c9804b6c897d260934c3bef9b4f06b",
+        "build.config.arm64.llvm": "d1f1b3c98ce7a284ab763c9759ed3f1a50c377a0",
+        "tools/gen_headers.py": "8817e732244a03a7926151542b9fe0b2ad657cc2",
+        "drivers/board/board.h": "1924100672d1ff66d2d714dd1fe281c6e12fcaae"
       }
     },
     "reference": {

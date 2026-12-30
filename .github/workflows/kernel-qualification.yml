@@ -1,0 +1,129 @@
+name: Kernel source and official SDK qualification
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/kernel-qualification.yml'
+      - 'upstream/kernel-source.json'
+      - 'upstream/lock.json'
+      - 'workbench/board-candidate/**'
+      - 'scripts/staging_gate.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-assembly:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Verify original public upstream checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init project
+          git -C project fetch --depth=1 https://github.com/Misaki-0412/ios-hyper-pudding.git "$GITHUB_SHA"
+          git -C project checkout --detach FETCH_HEAD
+          test "$(git -C project rev-parse HEAD)" = "$GITHUB_SHA"
+          primary="$(python3 -c 'import json; print(json.load(open("project/upstream/lock.json"))["repositories"]["primary"]["commit"])')"
+          git init primary
+          git -C primary fetch --depth=1 https://github.com/melvincarroz/ios-hyper.git "$primary"
+          git -C primary checkout --detach FETCH_HEAD
+          python3 -B project/scripts/host_audit.py --primary primary > audit.json
+          python3 -c 'import json; a=json.load(open("audit.json")); assert a["manifest_valid"] and a["checkouts"]["primary"]["status"]=="verified"'
+      - name: Validate identity-only staging package without generation
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B project/scripts/staging_gate.py
+          unset HAKIOS_DEVICES
+          python3 -B primary/tools/boards.py check
+          python3 -B primary/tools/boards.py --devices "$PWD/project/workbench/board-candidate" check
+          python3 -B primary/tools/boards.py --devices "$PWD/project/workbench/board-candidate" list
+          git -C primary diff --exit-code
+          test -z "$(git -C primary status --porcelain)"
+      - name: Assemble pinned Apple open-source XNU and upstream overlays
+        shell: bash
+        run: |
+          set -euo pipefail
+          expected="$(python3 -c 'import json; print(json.load(open("project/upstream/kernel-source.json"))["commit"])')"
+          primary/kernel/assemble.sh "$PWD/assembled-xnu"
+          test "$(git -C assembled-xnu rev-parse upstream^{commit})" = "$expected"
+          test "$(git -C assembled-xnu rev-parse HEAD^{tree})" = "$(git -C assembled-xnu rev-parse assembled^{tree})"
+          test -z "$(git -C assembled-xnu status --porcelain)"
+          printf 'official XNU revision: '; git -C assembled-xnu rev-parse upstream^{commit}
+          printf 'assembled XNU tree: '; git -C assembled-xnu rev-parse assembled^{tree}
+          printf 'changed source files: '; git -C assembled-xnu diff --name-only upstream assembled | wc -l
+          echo 'Source assembly only. No SDK, compilation, images or device actions.'
+  official-sdk-baseline:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - name: Verify original public upstream checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init project
+          git -C project fetch --depth=1 https://github.com/Misaki-0412/ios-hyper-pudding.git "$GITHUB_SHA"
+          git -C project checkout --detach FETCH_HEAD
+          test "$(git -C project rev-parse HEAD)" = "$GITHUB_SHA"
+          primary="$(python3 -c 'import json; print(json.load(open("project/upstream/lock.json"))["repositories"]["primary"]["commit"])')"
+          git init primary
+          git -C primary fetch --depth=1 https://github.com/melvincarroz/ios-hyper.git "$primary"
+          git -C primary checkout --detach FETCH_HEAD
+          python3 -B project/scripts/host_audit.py --primary primary > audit.json
+          python3 -c 'import json; a=json.load(open("audit.json")); assert a["manifest_valid"] and a["checkouts"]["primary"]["status"]=="verified"'
+      - name: Require an installed official Xcode SDK with matching DriverKit headers
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(uname -s)" = Darwin
+          selected=
+          for app in /Applications/Xcode*.app; do
+            [ -d "$app/Contents/Developer" ] || continue
+            version="$(DEVELOPER_DIR="$app/Contents/Developer" xcrun --sdk macosx --show-sdk-version 2>/dev/null || true)"
+            echo "Installed Xcode candidate: $app; macOS SDK: ${version:-unavailable}"
+            if [ "$version" = "26.5" ]; then selected="$app/Contents/Developer"; break; fi
+          done
+          if [ -z "$selected" ]; then
+            echo 'BLOCKED: official macOS 26.5 SDK not installed; no third-party SDK will be downloaded.'
+            exit 2
+          fi
+          export DEVELOPER_DIR="$selected"
+          mac_sdk="$(xcrun --sdk macosx --show-sdk-path)"
+          ios_sdk="$(xcrun --sdk iphoneos --show-sdk-path)"
+          test -d "$mac_sdk/System/Library/Frameworks/Kernel.framework/Headers/DriverKit"
+          test -d "$ios_sdk/usr/include"
+          python3 -c 'import sys; assert sys.version_info >= (3, 12)'
+          mkdir -p "$PWD/xnu-deps"
+          ln -s "$mac_sdk" "$PWD/xnu-deps/MacOSX26.5.sdk"
+          {
+            echo "DEVELOPER_DIR=$DEVELOPER_DIR"
+            echo "DARWIN_SDK=$ios_sdk"
+            echo "XNU_SDK_VERSION=$(xcrun --sdk iphoneos --show-sdk-version)"
+            echo "XNU_SRC=$PWD/xnu-build"
+            echo "XNUDEPS=$PWD/xnu-deps"
+          } >> "$GITHUB_ENV"
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+      - name: Provision standard host tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          command -v gawk || brew install gawk
+          gawk --version | head -n 1
+          python3 --version
+      - name: Compile original upstream open kernel if official SDK gate passed
+        working-directory: primary
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset HAKIOS_DEVICES
+          test -d "$XNUDEPS/MacOSX26.5.sdk/System/Library/Frameworks/Kernel.framework/Headers/DriverKit"
+          test -d "$DARWIN_SDK/usr/include"
+          export TOOLCHAIN=apple
+          export JOBS=4
+          # Upstream Darwin stage1 uses SDK installed with Xcode and fetches
+          # its pinned Apple open-source dependencies; the link above avoids
+          # the third-party SDK download branch in kernel/build.sh.
+          kernel/build.sh
+          echo 'Original upstream kernel compile completed; no pudding build or boot test.'
