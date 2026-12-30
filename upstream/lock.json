@@ -23,7 +23,13 @@
         "arch/arm64/boot/dts/popsicle/board.dts": "88dbac0a94346f2865f3ee9acdbed967ce87eabf",
         "arch/arm64/boot/dts/pandora/board.dts": "50a4b3d41483a2adac35427b55f30d90c92db2e4",
         "arch/arm64/boot/dts/popsicle/soc.dtsi": "d343a44774c428830e9bf375fd8ad0803d197ac0",
-        "arch/arm64/boot/dts/pandora/soc.dtsi": "d343a44774c428830e9bf375fd8ad0803d197ac0"
+        "arch/arm64/boot/dts/pandora/soc.dtsi": "d343a44774c428830e9bf375fd8ad0803d197ac0",
+        "tools/boards.py": "844a174b16120ba8ca7cd026dc3e21b831db6092",
+        "arch/arm64/boot/dts/README.md": "2826c99a68b679715bbf802743f65e95b0186336",
+        "arch/arm64/boot/dts/_template/board.dts": "3f827d9852084f3b0330e076dba28f2cc072dec3",
+        "arch/arm64/boot/dts/_template/soc.dtsi": "2af20f5d80b501085d2cb03d9af4c2886a6b4a23",
+        "Documentation/porting.md": "0a3465f0161ead4f0d2a566308b6e7fc7b8d217b",
+        "build.config.loader": "51a9da56d504e8aaa39afa29695faed736073eb2"
       }
     },
     "reference": {

@@ -15,3 +15,9 @@ Preserve existing popsicle support. Separate shared SoC capabilities from board-
 
 ## Host qualification (Phase 01)
 `make check` exercises the independent host audit and manifest tests; 11 tests passed on the initial host. The board remains disabled. See [Phase 01 evidence](Documentation/PHASE-01.md) and [machine-readable upstream pins](upstream/lock.json). This is not upstream compilation.
+
+## Phase 02: board comparison and ARM64 loader baseline
+See [PHASE-02.md](Documentation/PHASE-02.md). The independent feature comparison
+and scanout geometry helpers are host-only; 22 Python tests and C synthetic
+checks passed locally. The original upstream loader baseline is a separate CI
+workflow, not pudding firmware. No target-specific hardware values are enabled.

@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/host-qualification.yml'
       - 'scripts/**'
+      - 'drivers/board/**'
       - 'upstream/**'
       - 'arch/arm64/boot/dts/pudding/**'
       - 'workbench/host-tests/**'
@@ -47,6 +48,8 @@ jobs:
           python3 -B project/scripts/host_audit.py --primary primary --reference reference > checkout-audit.json
           cat checkout-audit.json
           python3 -c 'import json; a=json.load(open("checkout-audit.json")); assert a["manifest_valid"] and all(a["checkouts"][k]["status"]=="verified" for k in ("primary","reference"))'
+      - name: Compare validated board sources
+        run: python3 -B project/scripts/board_plan.py --primary primary --reference reference
       - name: Primary upstream host checks (not kernel or firmware build)
         working-directory: primary
         shell: bash

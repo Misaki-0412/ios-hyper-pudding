@@ -1,0 +1,55 @@
+name: Upstream ARM64 loader baseline
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/loader-baseline.yml'
+      - 'upstream/lock.json'
+      - 'scripts/inspect_loader.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  loader:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Verify public checkout and pin
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init project
+          git -C project fetch --depth=1 https://github.com/Misaki-0412/ios-hyper-pudding.git "$GITHUB_SHA"
+          git -C project checkout --detach FETCH_HEAD
+          test "$(git -C project rev-parse HEAD)" = "$GITHUB_SHA"
+          primary="$(python3 -c 'import json; print(json.load(open("project/upstream/lock.json"))["repositories"]["primary"]["commit"])')"
+          git init primary
+          git -C primary fetch --depth=1 https://github.com/melvincarroz/ios-hyper.git "$primary"
+          git -C primary checkout --detach FETCH_HEAD
+          python3 -B project/scripts/host_audit.py --primary primary > audit.json
+          python3 -c 'import json; a=json.load(open("audit.json")); assert a["manifest_valid"] and a["checkouts"]["primary"]["status"]=="verified"'
+      - name: Provision standard host compiler
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v clang || ! command -v lld-link; then
+            sudo apt-get update
+            sudo apt-get install --no-install-recommends -y clang lld
+          fi
+          clang --version
+          lld-link --version
+          python3 --version
+      - name: Build original upstream loader (placeholder identity only)
+        working-directory: primary
+        shell: bash
+        run: |
+          set -euo pipefail
+          make boards-check
+          IDENTITY="$RUNNER_TEMP/nonexistent-ios-device-tree" arch/arm64/boot/build.sh
+      - name: Inspect PE machine and subsystem; no binary publication
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B project/scripts/inspect_loader.py primary/arch/arm64/boot/loader.efi
+          sha256sum primary/arch/arm64/boot/loader.efi
+          rm -f primary/arch/arm64/boot/loader.efi primary/arch/arm64/boot/loader.obj
